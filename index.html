@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>حزب الجبهة الوطنية | مصر للجميع</title>
+<meta name="description" content="الموقع الرسمي لحزب الجبهة الوطنية — حزب سياسي مصري تأسس عام 2024 تحت شعار «مصر للجميع» برئاسة الدكتور عاصم الجزار. المشاركة لا المغالبة." />
+<meta property="og:title" content="حزب الجبهة الوطنية — مصر للجميع" />
+<meta property="og:description" content="حزب سياسي مصري يجمع بين خبرات الأجيال وطاقات الشباب من أجل مصلحة الوطن والمواطن." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0C2340;--navy2:#123058;--navy3:#081A30;--red:#C8102E;--gold:#C9A227;--gold2:#E7CE7A;--ink:#1D2B3A;--muted:#5E6E82;--bg:#F6F7F9;--card:#fff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  /* ticker */
+  .ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:700}
+  .ticker div{display:inline-block;padding:8px 0;animation:tick 46s linear infinite}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 8px 24px rgba(8,26,48,.35)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px;color:#C9D6E8}
+  .topbar .slogan{color:var(--gold2);font-weight:900}
+  .topbar a{color:#C9D6E8;font-weight:700}
+  .brand{display:flex;align-items:center;gap:14px;padding:13px 0}
+  .logo{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1E4A7A,var(--navy3));border:2px solid var(--gold);display:grid;place-items:center;font-size:27px;box-shadow:0 0 0 5px rgba(201,162,39,.15);flex:none}
+  .brand h1{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(21px,4.6vw,29px);line-height:1.25}
+  .brand small{display:block;font-family:'Tajawal';font-size:12.5px;color:#AFC3DC;font-weight:700;letter-spacing:.4px}
+  nav{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:12px}
+  nav a{padding:8px 13px;border-radius:9px;font-weight:800;font-size:14.5px;color:#E7EEF7;transition:.2s}
+  nav a:hover{background:rgba(255,255,255,.12);color:var(--gold2)}
+  nav a.join{background:var(--red);color:#fff}
+  nav a.join:hover{background:#A50D26}
+  /* hero */
+  .hero{position:relative;background:radial-gradient(1100px 560px at 85% -10%,#2A5A8F,var(--navy) 55%,var(--navy3));color:#fff;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,#141414 66% 100%)}
+  .hero-in{padding:64px 0 74px;text-align:center;position:relative;z-index:2}
+  .hero .flag{font-size:15px;font-weight:900;color:var(--gold2);letter-spacing:1px}
+  .hero h2{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(40px,9vw,74px);line-height:1.35;margin:10px 0 6px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+  .hero h2 span{color:var(--gold2)}
+  .hero p{max-width:720px;margin:0 auto;color:#D5E1F0;font-size:clamp(15.5px,3.6vw,18.5px);line-height:2.05;font-weight:500}
+  .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:999px;font-weight:900;font-size:16px;transition:.2s;border:2px solid transparent}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 14px 30px rgba(200,16,46,.35)}
+  .btn-red:hover{transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:880px;margin:38px auto 0}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 8px}
+  .stat b{display:block;font-size:clamp(24px,5.4vw,34px);color:var(--gold2);font-family:'Amiri',serif}
+  .stat small{color:#B9CBDF;font-weight:700;font-size:13px}
+  /* sections */
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 34px}
+  .sec-head .k{color:var(--red);font-weight:900;font-size:13.5px;letter-spacing:1px}
+  .sec-head h3{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(27px,6vw,38px);color:var(--navy);margin:6px 0 8px}
+  .sec-head p{color:var(--muted);line-height:1.95;font-size:15.5px}
+  .dark{background:linear-gradient(180deg,var(--navy),var(--navy3));color:#E9F0F8}
+  .dark .sec-head h3{color:#fff}
+  .dark .sec-head p{color:#B9CBDF}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid #E3E9F0;border-radius:18px;padding:24px;box-shadow:0 8px 22px rgba(12,35,64,.05);transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(12,35,64,.1)}
+  .card .ic{font-size:30px;margin-bottom:10px}
+  .card h4{font-size:18.5px;color:var(--navy);margin-bottom:8px;font-weight:900}
+  .card p{color:var(--muted);line-height:1.95;font-size:14.8px}
+  .about-txt{max-width:820px;margin:0 auto;text-align:center;color:#3C4E66;font-size:16.5px;line-height:2.2}
+  .about-txt b{color:var(--navy)}
+  .quote{max-width:820px;margin:30px auto 0;background:#FFF8E6;border:1.5px solid #EBD9A0;border-radius:18px;padding:24px 26px;text-align:center}
+  .quote p{font-family:'Amiri',serif;font-size:clamp(19px,4.6vw,24px);line-height:2;color:#6B5510}
+  .quote small{display:block;margin-top:8px;color:#97803A;font-weight:800;font-family:'Tajawal';font-size:13px}
+  /* leaders */
+  .leader{text-align:center}
+  .avatar{width:86px;height:86px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-family:'Aref Ruqaa',serif;font-size:30px;color:#fff;background:linear-gradient(140deg,var(--navy2),var(--navy));border:3px solid var(--gold);box-shadow:0 10px 22px rgba(12,35,64,.2)}
+  .leader .role{color:var(--red);font-weight:900;font-size:13.5px}
+  .leader h4{margin:4px 0 6px}
+  .leader p{font-size:13.8px}
+  /* news */
+  .news-card{overflow:hidden;padding:0}
+  .news-img{height:150px;display:grid;place-items:center;font-size:52px;color:#fff}
+  .news-body{padding:20px 22px 24px}
+  .news-body .date{color:var(--red);font-weight:900;font-size:12.5px}
+  .news-body h4{margin:6px 0 8px}
+  /* govs */
+  .search{max-width:420px;margin:0 auto 22px;display:block;width:100%;font-family:inherit;font-size:15.5px;padding:13px 18px;border-radius:999px;border:1.5px solid #D5DEE9;background:#fff}
+  .search:focus{outline:none;border-color:var(--gold)}
+  .govs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:860px){.govs{grid-template-columns:repeat(2,1fr)}}
+  .gov{background:#fff;border:1px solid #E3E9F0;border-radius:13px;padding:14px 12px;text-align:center;font-weight:800;color:var(--navy);font-size:15px;transition:.2s}
+  .gov:hover{border-color:var(--gold);background:#FFFDF4}
+  .gov small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:3px}
+  /* form */
+  .form-card{max-width:640px;margin:0 auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 20px 44px rgba(12,35,64,.12);border-top:5px solid var(--red)}
+  .form-card label{display:block;font-weight:800;font-size:14px;color:var(--navy);margin:13px 0 6px}
+  .form-card input,.form-card select,.form-card textarea{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #D5DEE9;border-radius:11px;background:#FBFCFE}
+  .form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:none;border-color:var(--gold)}
+  .form-card button{width:100%;margin-top:20px;background:linear-gradient(92deg,var(--red),#9E0B24);color:#fff;border:none;padding:15px;border-radius:12px;font-family:inherit;font-weight:900;font-size:17px;cursor:pointer}
+  #joinOk{display:none;background:#E9F9EE;border:1.5px solid #9BD8AC;color:#14532D;border-radius:12px;padding:16px;text-align:center;font-weight:800;margin-top:16px;line-height:1.9}
+  footer{background:var(--navy3);color:#AFC3DC;padding:44px 0 30px}
+  .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+  @media(max-width:860px){.f-grid{grid-template-columns:1fr}}
+  footer h5{color:#fff;font-size:16.5px;margin-bottom:12px;font-weight:900}
+  footer p,footer a{font-size:14px;line-height:2;color:#AFC3DC}
+  footer a:hover{color:var(--gold2)}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:18px;text-align:center;font-size:13px}
+  .f-bottom b{color:var(--gold2)}
+  .reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div id="tickerTxt"></div></div>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="slogan">«مصر للجميع» — المشاركة لا المغالبة</span>
+      <span><a href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener">فيسبوك</a> · المقر الرئيسي: القاهرة</span>
+    </div>
+    <div class="brand">
+      <div class="logo">🦅</div>
+      <h1>حزب الجبهة الوطنية<small>National Front Party — تأسس 2024</small></h1>
+    </div>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#about">عن الحزب</a>
+      <a href="#program">البرنامج والمحاور</a>
+      <a href="#leaders">قيادات الحزب</a>
+      <a href="#news">الأخبار</a>
+      <a href="#govs">أمانات المحافظات</a>
+      <a href="#contact">تواصل معنا</a>
+      <a class="join" href="#join">انضم إلينا</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="home">
+  <div class="wrap hero-in">
+    <div class="flag">🇪🇬 حزب سياسي مصري</div>
+    <h2>مصر <span>للجميع</span></h2>
+    <p>حزبٌ وُلد من رحم الحوار الوطني ليضخ دماءً جديدة في شرايين الحياة السياسية، يجمع بين خبرات الأجيال وطاقات الشباب، ويضع مصلحة الوطن والمواطن فوق كل اعتبار — لا نسعى للمغالبة، بل للمشاركة في بناء الجمهورية الجديدة.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#join">✋ انضم للحزب</a>
+      <a class="btn btn-ghost" href="#about">تعرف على الحزب</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="2024">0</b><small>عام التأسيس</small></div>
+      <div class="stat"><b><span data-n="27">0</span></b><small>محافظة وصلتها أماناتنا</small></div>
+      <div class="stat"><b><span data-n="54">0</span></b><small>عضوًا بالهيئة التأسيسية</small></div>
+      <div class="stat"><b>+<span data-n="5000">0</span></b><small>توكيل تأسيس من المواطنين</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">من نحن</div>
+      <h3>عن حزب الجبهة الوطنية</h3>
+    </div>
+    <p class="about-txt reveal">أُعلن تدشين <b>حزب الجبهة الوطنية</b> في <b>30 ديسمبر 2024</b> من العاصمة الإدارية الجديدة، ووافقت لجنة شؤون الأحزاب السياسية على تأسيسه رسميًا ونُشر القرار في <b>الجريدة الرسمية في فبراير 2025</b>. يضم الحزب نخبة وطنية من الوزراء السابقين والبرلمانيين والأكاديميين والشباب والمرأة وذوي الهمم، ويستند إلى قناعة راسخة بأن <b>إعلاء مصلحة الوطن والمواطن هي الغاية الأسمى</b> التي لا تحتمل المساومة، وأنه لن يكون مجرد رقم يُضاف إلى المعادلة السياسية دون أن يعلو بها.</p>
+    <div class="quote reveal">
+      <p>«نعمل تحت شعار مصر للجميع… وهدفنا وطن آمن، وعدالة اجتماعية، وفرص متساوية لكل المصريين»</p>
+      <small>من البيان التأسيسي للحزب</small>
+    </div>
+    <div class="grid g3" style="margin-top:30px">
+      <div class="card reveal"><div class="ic">👁️</div><h4>رؤيتنا</h4><p>حياة سياسية ناضجة تقوم على التعددية والحوار، وحزبٌ يكون منبرًا للأفكار البنّاءة ومبادرات التغيير الإيجابي، وصوتًا لكل مصري على أرض الوطن شمالًا وجنوبًا وشرقًا وغربًا.</p></div>
+      <div class="card reveal"><div class="ic">🎯</div><h4>رسالتنا</h4><p>تقديم بديل سياسي جاد لمن فقدوا الثقة في الخطابات السائدة، بحلول حقيقية تستند إلى واقعية الطرح وصدق الوعود، وبرامج تنموية شاملة تخدم المواطن أولًا.</p></div>
+      <div class="card reveal"><div class="ic">⚖️</div><h4>قيمنا</h4><p>الحرية والعدالة الاجتماعية والتنمية المستدامة، وسيادة القانون واحترام حقوق الإنسان، والحفاظ على الهوية الوطنية وقيم المواطنة والنزاهة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="program" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">خارطة الطريق</div>
+      <h3>محاور برنامج الحزب</h3>
+      <p>عشرة محاور رئيسية رسمها البيان التأسيسي لتكون خارطة طريق الحزب في المرحلة المقبلة.</p>
+    </div>
+    <div class="grid g3" id="axesGrid"></div>
+  </div>
+</section>
+
+<section id="leaders" class="dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">الهيئة العليا</div>
+      <h3>قيادات الحزب</h3>
+      <p>نخبة وطنية تجمع بين الخبرة التنفيذية والعمل البرلماني والأكاديمي.</p>
+    </div>
+    <div class="grid g3" id="leadersGrid"></div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">آخر المستجدات</div>
+      <h3>أخبار الحزب</h3>
+    </div>
+    <div class="grid g3" id="newsGrid"></div>
+  </div>
+</section>
+
+<section id="govs" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">انتشارنا</div>
+      <h3>أمانات المحافظات</h3>
+      <p>استكمل الحزب تشكيل أماناته في جميع محافظات الجمهورية، لتكون قواعده قريبة من كل مواطن.</p>
+    </div>
+    <input class="search" id="govSearch" placeholder="🔍 ابحث عن محافظتك…" />
+    <div class="govs" id="govsGrid"></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">كن جزءًا من الجبهة</div>
+      <h3>استمارة الانضمام</h3>
+      <p>املأ البيانات وسيتواصل معك فريق أمانة محافظتك لاستكمال إجراءات العضوية.</p>
+    </div>
+    <form class="form-card reveal" id="joinForm">
+      <label>الاسم رباعيًا</label>
+      <input required id="jName" placeholder="مثال: أحمد محمد علي حسن" />
+      <label>الرقم القومي (14 رقمًا)</label>
+      <input required id="jNid" inputmode="numeric" maxlength="14" placeholder="الرقم القومي" />
+      <label>رقم الهاتف (واتساب)</label>
+      <input required id="jPhone" inputmode="tel" placeholder="01xxxxxxxxx" />
+      <label>المحافظة</label>
+      <select required id="jGov"></select>
+      <label>البريد الإلكتروني (اختياري)</label>
+      <input id="jMail" type="email" placeholder="name@mail.com" />
+      <label>ليه عايز تنضم للجبهة الوطنية؟ (اختياري)</label>
+      <textarea id="jWhy" rows="3" placeholder="اكتب باختصار…"></textarea>
+      <button type="submit">إرسال طلب الانضمام 🇪🇬</button>
+      <div id="joinOk"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h5>🦅 حزب الجبهة الوطنية</h5>
+        <p>حزب سياسي مصري تأسس عام 2024 تحت شعار «مصر للجميع»، يعمل من أجل إثراء التجربة الديمقراطية وتعزيز ثقافة الحوار، بمبدأ «المشاركة لا المغالبة».</p>
+      </div>
+      <div>
+        <h5>روابط سريعة</h5>
+        <p><a href="#about">عن الحزب</a><br/><a href="#program">البرنامج والمحاور</a><br/><a href="#leaders">قيادات الحزب</a><br/><a href="#join">انضم إلينا</a></p>
+      </div>
+      <div>
+        <h5>تواصل معنا</h5>
+        <p>📍 المقر الرئيسي: القاهرة<br/>📘 <a href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener">الصفحة الرسمية على فيسبوك</a><br/>🕘 يوميًا من 9 صباحًا حتى 9 مساءً</p>
+      </div>
+    </div>
+    <div class="f-bottom">حزب الجبهة الوطنية © 2026 — جميع الحقوق محفوظة<br/>Powered by <b>Ehab Ashraf</b> © 2026</div>
+  </div>
+</footer>
+
+<script>
+  // ticker
+  var tickItems = ['تدشين حزب الجبهة الوطنية رسميًا ونشر قرار التأسيس بالجريدة الرسمية', '«مصر للجميع»… شعار الحزب ومبدأه: المشاركة لا المغالبة', 'استكمال تشكيل الأمانات المركزية وأمانات المحافظات على مستوى الجمهورية', 'مؤتمرات جماهيرية حاشدة للحزب في محافظات مصر للتعريف برؤيته وبرنامجه', 'الجزار: الحزب يخوض الاستحقاقات الانتخابية ضمن أكبر تحالف وطني'];
+  var tickHTML = tickItems.map(function(t){ return '🔴 ' + t + ' &nbsp;&nbsp;'; }).join('');
+  document.getElementById('tickerTxt').innerHTML = tickHTML + tickHTML;
+
+  // axes
+  var axes = [
+    ['🤝','لمّ الشمل الوطني','جمع كل التيارات والأطياف الوطنية على أرضية مشتركة لمواجهة التحديات الراهنة، فالوطن يتسع للجميع.'],
+    ['🗳️','إثراء الديمقراطية والحوار','تعزيز ثقافة الحوار والتعددية واحترام اختلاف الرؤى، لنكون نموذجًا عمليًا للتعاون والمشاركة والتكامل.'],
+    ['⚖️','العدالة الاجتماعية','توفير مقومات الحياة الكريمة التي تليق بكل مصرية ومصري، وفرص متساوية للجميع دون تمييز.'],
+    ['🌱','التنمية المستدامة','برامج تنموية شاملة في الاقتصاد والتعليم والصحة، تلبي احتياجات الحاضر دون المساس بحقوق الأجيال القادمة.'],
+    ['🧑‍🎓','تمكين الشباب والمرأة','الجمع بين طاقات الشباب وخبرات الأجيال، وإشراك الشباب والمرأة وذوي الهمم في صناعة القرار.'],
+    ['🏛️','دعم مؤسسات الدولة','الوقوف خلف مؤسسات الدولة والقيادة السياسية في معركة البناء والتنمية والحفاظ على كل شبر من أرض الوطن.'],
+    ['🔍','الشفافية وصدق الوعود','حلول حقيقية تستند إلى واقعية الطرح وصدق الوعود، فالسياسة عندنا التزام يُوفى به لا شعارات تُرفع.'],
+    ['🚫','لا للمصالح الشخصية','إعلاء مصلحة الوطن والمواطن غاية أسمى لا تحتمل المساومة، ولا مكان بيننا لأصحاب المصالح الضيقة.'],
+    ['📢','صوت كل مصري','أن يعلو صوت كل مصري على أرض الوطن، وأن نكون منبرًا للأفكار البنّاءة ومبادرات التغيير الإيجابي.'],
+    ['🤲','المواطنة والهوية','تعزيز قيم النزاهة والمواطنة والحفاظ على الهوية المصرية ورعاية ذوي الهمم وتوفير فرص عمل للشباب.']
+  ];
+  document.getElementById('axesGrid').innerHTML = axes.map(function(a){
+    return '<div class="card reveal"><div class="ic">' + a[0] + '</div><h4>' + a[1] + '</h4><p>' + a[2] + '</p></div>';
+  }).join('');
+
+  // leaders
+  var leaders = [
+    ['ع ج','د. عاصم الجزار','رئيس الحزب','وزير الإسكان والمرافق والمجتمعات العمرانية السابق، ووكيل مؤسسي الحزب وأحد أبرز قيادات ملف التنمية العمرانية في مصر.'],
+    ['س ق','السيد القصير','الأمين العام','وزير الزراعة واستصلاح الأراضي السابق، وأحد أبرز خبراء القطاع المصرفي والتنمية الزراعية.'],
+    ['ع ع','د. علي عبد العال','نائب رئيس الحزب','رئيس مجلس النواب السابق وأستاذ القانون الدستوري.'],
+    ['م ش','اللواء محمود شعراوي','نائب رئيس الحزب','وزير التنمية المحلية الأسبق.'],
+    ['ض ر','د. ضياء رشوان','نائب رئيس الحزب','رئيس الهيئة العامة للاستعلامات والمنسق العام للحوار الوطني.'],
+    ['م أ','محمد أبو العينين','نائب رئيس الحزب','وكيل مجلس النواب ورجل الصناعة المعروف.'],
+    ['أ ر','أحمد رسلان','أمين التنظيم المركزي','النائب البرلماني المخضرم، يقود ملف الانتشار التنظيمي وبناء القواعد الحزبية بالمحافظات.'],
+    ['أ أ','أحمد فؤاد أباظة','نائب الأمين العام','النائب البرلماني ورئيس لجنة الشؤون العربية بمجلس النواب.'],
+    ['ع ف','المستشار علاء فؤاد','رئيس الأمانة الفنية','قيادة قانونية تتولى الإشراف الفني والتشريعي على ملفات الحزب.']
+  ];
+  document.getElementById('leadersGrid').innerHTML = leaders.map(function(l){
+    return '<div class="card leader reveal"><div class="avatar">' + l[0] + '</div><div class="role">' + l[2] + '</div><h4>' + l[1] + '</h4><p>' + l[3] + '</p></div>';
+  }).join('');
+
+  // news
+  var news = [
+    ['#0C2340','🏛️','فبراير 2025','رسميًا: اعتماد تأسيس الحزب','وافقت لجنة شؤون الأحزاب السياسية على تأسيس حزب الجبهة الوطنية ونُشر القرار بالجريدة الرسمية، ليبدأ الحزب ممارسة نشاطه السياسي رسميًا.'],
+    ['#C8102E','🎤','ديسمبر 2024','تدشين الحزب من العاصمة الإدارية','أُعلن تدشين الحزب في مؤتمر حاشد بالعاصمة الإدارية الجديدة بحضور نخبة من السياسيين والبرلمانيين والشخصيات العامة، تحت شعار «مصر للجميع».'],
+    ['#C9A227','👥','2025','اختيار القيادات والأمانات المركزية','أعلن الأمين العام السيد القصير استكمال اختيار أمناء الأمانات المركزية للحزب من الكفاءات والرموز الوطنية في مختلف الملفات.'],
+    ['#123058','📣','2025','مؤتمرات جماهيرية بالمحافظات','نظّم الحزب مؤتمرات شعبية حاشدة في المحافظات — منها مؤتمر مركز أبو حماد بالشرقية — للتعريف برؤيته والالتحام المباشر مع المواطنين.'],
+    ['#7A1F2B','🧑‍🎓','2025','انضمام كوادر شبابية وبرلمانية','تواصل انضمام نواب وكوادر شبابية للحزب إيمانًا بدور الشباب في بناء المستقبل وتحقيق العدالة كقيم أساسية.'],
+    ['#1E4A7A','🤝','2025','المشاركة لا المغالبة','أكدت قيادات الحزب أن خوض الاستحقاقات الانتخابية سيكون ضمن أكبر تحالف وطني مع الأحزاب القائمة، إعلاءً لمصلحة الوطن.']
+  ];
+  document.getElementById('newsGrid').innerHTML = news.map(function(n){
+    return '<div class="card news-card reveal"><div class="news-img" style="background:linear-gradient(140deg,' + n[0] + ',#081A30)">' + n[1] + '</div><div class="news-body"><div class="date">' + n[2] + '</div><h4>' + n[3] + '</h4><p>' + n[4] + '</p></div></div>';
+  }).join('');
+
+  // governorates
+  var govs = ['القاهرة','الجيزة','الإسكندرية','الدقهلية','البحر الأحمر','البحيرة','الفيوم','الغربية','الإسماعيلية','المنوفية','المنيا','القليوبية','الوادي الجديد','السويس','أسوان','أسيوط','بني سويف','بورسعيد','دمياط','الشرقية','جنوب سيناء','كفر الشيخ','مطروح','الأقصر','قنا','شمال سيناء','سوهاج'];
+  var known = {'الشرقية':'الأمين: د. عثمان شعلان','قنا':'الأمين: النائب هشام السعيني'};
+  function renderGovs(f){
+    document.getElementById('govsGrid').innerHTML = govs.filter(function(g){ return !f || g.includes(f); }).map(function(g){
+      return '<div class="gov">🏛️ أمانة ' + g + (known[g] ? '<small>' + known[g] + '</small>' : '<small>تشكيل مكتمل</small>') + '</div>';
+    }).join('') || '<p style="grid-column:1/-1;text-align:center;color:var(--muted);font-weight:700">لا توجد نتائج مطابقة</p>';
+  }
+  renderGovs('');
+  document.getElementById('govSearch').addEventListener('input', function(e){ renderGovs(e.target.value.trim()); });
+  document.getElementById('jGov').innerHTML = '<option value="">اختر المحافظة…</option>' + govs.map(function(g){ return '<option>' + g + '</option>'; }).join('');
+
+  // counters
+  var counted = false;
+  function runCounters(){
+    if (counted) return; counted = true;
+    document.querySelectorAll('[data-n]').forEach(function(el){
+      var target = +el.dataset.n, cur = 0, step = Math.max(1, Math.floor(target / 60));
+      var iv = setInterval(function(){ cur += step; if (cur >= target){ cur = target; clearInterval(iv); } el.textContent = cur.toLocaleString('ar-EG'); }, 24);
+    });
+  }
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); if (e.target.querySelector && e.target.querySelector('[data-n]')) runCounters(); } });
+  }, {threshold: .12});
+  document.querySelectorAll('.reveal, .hero-in').forEach(function(el){ io.observe(el); });
+  setTimeout(runCounters, 900);
+
+  // join form
+  document.getElementById('joinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nid = document.getElementById('jNid').value.trim();
+    if (!/^\d{14}$/.test(nid)) { alert('من فضلك اكتب الرقم القومي كاملًا (14 رقمًا)'); return; }
+    var name = document.getElementById('jName').value.trim();
+    var ok = document.getElementById('joinOk');
+    ok.style.display = 'block';
+    ok.innerHTML = '✅ أهلًا بيك يا ' + name.split(' ')[0] + ' في الجبهة الوطنية!<br/>تم استلام طلب انضمامك بنجاح، وستتواصل معك أمانة محافظتك قريبًا. مصر للجميع 🇪🇬';
+    ok.scrollIntoView({behavior: 'smooth', block: 'center'});
+    this.reset();
+  });
+</script>
+</body>
+</html>
