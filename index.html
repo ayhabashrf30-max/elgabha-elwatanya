@@ -27,8 +27,17 @@
   .ticker .track div{display:inline-block;padding:8px 0;font-size:13.5px;font-weight:700;animation:tick 55s linear infinite}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
   /* header */
-  header.site{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;position:sticky;top:0;z-index:60;box-shadow:0 10px 26px rgba(7,26,48,.35)}
-  .brand{display:flex;align-items:center;gap:14px;padding:12px 0 8px}
+  header.site{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 10px 26px rgba(7,26,48,.35)}
+  .brand{display:flex;align-items:center;gap:12px;padding:10px 0}
+  .brand .acts{margin-inline-start:auto;display:flex;gap:9px;align-items:center}
+  .icobtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);display:grid;place-items:center;cursor:pointer;color:#fff;font-size:19px}
+  .icobtn.fbico{background:#1877F2;border-color:#1877F2}
+  #navPanel{display:none;background:var(--navy3);border-top:1px solid rgba(255,255,255,.12)}
+  #navPanel.open{display:block}
+  #navPanel nav{display:flex;flex-direction:column;padding:8px 0 12px}
+  #navPanel a{padding:12px 16px;font-weight:800;font-size:15.5px;color:#E7EEF7;border-bottom:1px solid rgba(255,255,255,.06)}
+  #navPanel a:last-child{border-bottom:none}
+  #navPanel a.join{color:#FF8FA3}
   .logo{width:58px;height:58px;border-radius:14px;flex:none;background:#fff;border:2px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 0 5px rgba(201,162,39,.15);overflow:hidden}
   .logo img{width:100%;height:100%;object-fit:contain;padding:3px}
   .brand h1{font-family:'Aref Ruqaa',serif;font-size:clamp(21px,4.4vw,28px);line-height:1.2}
@@ -45,13 +54,13 @@
   @media(max-width:860px){.nh-grid{grid-template-columns:1fr}}
   .feat{position:relative;border-radius:18px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff;background-size:cover;background-position:center top}
   .feat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,48,.05) 40%,rgba(7,26,48,.88))}
-  .fcard{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
-  .fcard:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(12,35,64,.14)}
-  .fcard .ph{height:210px;background-size:cover;background-position:center top;position:relative}
-  .fcard .ph::after{content:"📘 على فيسبوك";position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(24,119,242,.92);color:#fff;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:999px}
-  .fcard .in{padding:15px 17px 18px}
-  .fcard h4{font-size:16px;line-height:1.75;color:var(--navy)}
-  .fcard .dt{font-size:12.5px;font-weight:900;color:var(--red);margin-top:7px}
+  .fcard{display:flex;align-items:flex-end;position:relative;border-radius:16px;overflow:hidden;min-height:250px;background-size:cover;background-position:center top;color:#fff;transition:.25s;box-shadow:0 10px 24px rgba(12,35,64,.12)}
+  .fcard:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(12,35,64,.22)}
+  .fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,48,.02) 42%,rgba(7,26,48,.9))}
+  .fcard .in{position:relative;z-index:2;padding:16px}
+  .fcard h4{font-size:16.5px;line-height:1.75;color:#fff}
+  .fcard .dt{display:inline-block;background:var(--red);font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+  .fcard .fbtag{font-size:12px;font-weight:800;color:#BFD6F5;margin-top:6px}
   .side-item{display:flex;gap:13px;align-items:center}
   .side-item img{width:86px;height:86px;object-fit:cover;border-radius:11px;flex:none}
   .side-item .tx{flex:1}
@@ -108,8 +117,11 @@
   .lcard .role{color:var(--red);font-weight:900;font-size:13px}
   .lcard h4{color:var(--navy);font-size:18.5px;margin:4px 0 6px}
   .lcard p{color:var(--muted);font-size:13.5px;line-height:1.9}
-  .lcard.big img.ph,.lcard.big .mono{width:150px;height:150px}
-  .lcard.big h4{font-size:22px}
+  .lcard.big{display:flex;align-items:center;gap:22px;text-align:right;padding:26px}
+  .lcard.big img.ph,.lcard.big .mono{width:150px;height:150px;margin:0;flex:none}
+  .lcard.big h4{font-size:23px}
+  .lcard.big p{font-size:14.5px}
+  @media(max-width:560px){.lcard.big{flex-direction:column;text-align:center}}
   /* program */
   .ax{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:13px;padding:18px}
   .ax h4{color:var(--navy);font-size:16.5px;margin-bottom:5px}
@@ -138,7 +150,7 @@
   .mbanner .sub{color:#B9CBDF;margin:2px 0 0}
   .mbody{padding:6px 26px 0}
   .socials{display:flex;gap:9px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
-  .socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff;background:var(--navy)}
+  .socials a{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:900;color:#fff;background:var(--navy)}
   .socials a.fb{background:#1877F2}.socials a.wa{background:#25D366}.socials a.tw{background:#000}.socials a.ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}
   table.roles{width:100%;border-collapse:collapse;margin-top:10px}
   table.roles td{padding:11px 8px;border-top:1px dashed var(--line);font-size:15px;line-height:1.8;vertical-align:top}
@@ -186,21 +198,24 @@
   <div class="wrap">
     <div class="brand">
       <div class="logo"><img src="logo.png" alt="شعار حزب الجبهة الوطنية" /></div>
-      <h1>حزب الجبهة الوطنية<small>National Front Party — «مصر للجميع»</small></h1>
-      <a class="fb" href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener">📘 الصفحة الرسمية</a>
+      <h1>حزب الجبهة الوطنية<small>«مصر للجميع» — المشاركة لا المغالبة</small></h1>
+      <div class="acts">
+        <a class="icobtn fbico" href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener" title="الصفحة الرسمية على فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.5-1.4h1.4V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.1v2.8h2.4V21h3z"/></svg></a>
+        <button class="icobtn" id="burger" aria-label="القائمة">☰</button>
+      </div>
     </div>
-    <nav class="main">
-      <a href="#top">الرئيسية</a>
-      <a href="#news">الأخبار</a>
-      <a href="#about">عن الحزب</a>
-      <a href="#leaders">قيادات الحزب</a>
-      <a href="#program">البرنامج</a>
-      <a href="#govs">أمانات المحافظات</a>
-      <a href="#contact">تواصل معنا</a>
-      <a class="join" href="#join">انضم إلينا</a>
-    </nav>
   </div>
 </header>
+<div id="navPanel"><div class="wrap"><nav>
+  <a href="#top">الرئيسية</a>
+  <a href="#news">الأخبار</a>
+  <a href="#about">عن الحزب</a>
+  <a href="#leaders">قيادات الحزب</a>
+  <a href="#program">البرنامج</a>
+  <a href="#govs">أمانات المحافظات</a>
+  <a href="#contact">تواصل معنا</a>
+  <a class="join" href="#join">انضم إلينا</a>
+</nav></div></div>
 
 <!-- ===== News-first hero ===== -->
 <div class="news-hero" id="top">
@@ -305,7 +320,7 @@
       </div>
       <div>
         <h5>تواصل معنا</h5>
-        <p>📍 المقر الرئيسي: القاهرة<br/>📘 <a href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener">الصفحة الرسمية على فيسبوك</a></p>
+        <p>📍 المقر الرئيسي: 90 شارع التسعين الشمالي، القاهرة الجديدة<br/>📘 <a href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener">الصفحة الرسمية على فيسبوك</a></p>
       </div>
     </div>
     <div class="f-bottom">حزب الجبهة الوطنية © 2026 — جميع الحقوق محفوظة<br/>Powered by <b>Ehab Ashraf</b> © 2026</div>
@@ -353,7 +368,7 @@
     return '<a class="side-item reveal" href="' + p.link + '" target="_blank" rel="noopener"><img src="' + p.img + '" alt="" loading="lazy" /><div class="tx"><h4>' + p.title + '</h4><div class="date">📘 ' + p.date + ' — فيسبوك</div></div></a>';
   }).join('');
   document.getElementById('newsGrid').innerHTML = FBPOSTS.map(function(p){
-    return '<a class="fcard reveal" href="' + p.link + '" target="_blank" rel="noopener"><div class="ph" style="background-image:url(' + p.img + ')"></div><div class="in"><h4>' + p.title + '</h4><div class="dt">' + p.date + '</div></div></a>';
+    return '<a class="fcard reveal" href="' + p.link + '" target="_blank" rel="noopener" style="background-image:url(' + p.img + ')"><div class="in"><span class="dt">' + p.date + '</span><h4>' + p.title + '</h4><div class="fbtag">📘 افتح المنشور على فيسبوك ←</div></div></a>';
   }).join('');
 
   var W = 'https://upload.wikimedia.org/wikipedia/commons/';
@@ -375,7 +390,8 @@
     return '<div class="lcard reveal' + (big ? ' big' : '') + '">' + pic + '<div class="role">' + l.role + '</div><h4>' + l.name + '</h4><p>' + l.bio + '</p></div>';
   }
   document.getElementById('topLeaders').innerHTML = topLeaders.map(function(l){ return lcard(l, true); }).join('');
-  document.getElementById('topLeaders').style.gridTemplateColumns = 'repeat(2,1fr)';'';
+  document.getElementById('topLeaders').style.display = 'flex';
+  document.getElementById('topLeaders').style.flexDirection = 'column';'';
   document.getElementById('leadersGrid').innerHTML = leaders.map(function(l){ return lcard(l, false); }).join('');
 
   var axes = [
@@ -396,33 +412,33 @@
 
   // Governorates data — officially announced formations (Mar 2025 + Decision 2/2026)
   var GOVS = [
-    {g:'القاهرة', fb:'https://facebook.com/aljbhatcairo.eg', sec:'جمال موسى السيد عبد الباري', org:'محمد عبد الرحيم محمد الألفي', asst:'علي الدمرداش', note:'وفقًا لقرار الحزب رقم (2) لسنة 2026.'},
-    {g:'الجيزة', fb:'https://facebook.com/algabha.giza', sec:'المهندس محمد عبد الظاهر', org:'شريف عناني', asst:'وحيد القماح', note:'أول أمين معلن للمحافظة كان اللواء كمال الدالي (مارس 2025)، وآخر تشكيل معلن يرأسه م. محمد عبد الظاهر.'},
-    {g:'الإسكندرية', fb:'https://facebook.com/people/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A3%D9%85%D8%A7%D9%86%D8%A9-%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9/61576943131462/', sec:'النائب فرج عامر', org:'النائب مصطفى الطلخاوي', note:'تشكيل مارس 2025.'},
-    {g:'البحيرة', sec:'اللواء أشرف المقرحي', org:'د. السيد سليمان باشا', asst:'د. محمد نبيه مكرم', note:'تشكيل مارس 2025.'},
-    {g:'كفر الشيخ', fb:'https://facebook.com/people/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/61576941121037/', sec:'اللواء مسعد أبو سكين', org:'المهندس علاء البسيقي', asst:'أحمد عبد المعبود، العميد همام جودة', media:'الإعلامي زايد الزاهد', extra:[['الأمين العام المساعد','كمال سنار'],['مساعد أمين التنظيم','د. حسن زينة'],['أمين التنظيم عند التأسيس','اللواء أسعد الذكير']], hq:'لم يعلن الحزب عناوين مقرات رسمية بمحافظة كفر الشيخ حتى الآن، وأعلنت الأمانة الاستعداد لافتتاح مقرات متميزة بعدد من المراكز والقرى.', centers:[['بندر بيلا','اللواء أحمد محمد السيد عبدالواحد','المتولي محمد المتولي غالي'],['مركز بيلا','محمد فاروق محمد المغازي','محمود رمضان السيد غازي'],['بندر كفر الشيخ','محمد يوسف الشوادفي اللقاني','مجدي كمال إبراهيم الزواوي'],['مركز كفر الشيخ','د. علاء إبراهيم حسن ريحان','محمد عبدالفتاح سليم عطا'],['بندر دسوق','العميد عمرو محمد شوقي الخولي','إيهاب محمد أحمد ودن'],['مركز دسوق','م. ماجد محمد إبراهيم أبوكيلة','محمد وحيد يسري محمد الفار'],['مركز قلين','أشرف أحمد فتح الله عيسى','محمد إبراهيم سلامة قنديل'],['مركز فوه','د. محمد إبراهيم أحمد يحي','جابر عرجاوي علي السرو'],['مركز مطوبس','د. يوسف عبدالعزيز علي النجار','محمد صبحي محمد عثمان'],['مركز الحامول','د. أبوبكر السيد محمد سرور','د. حمادة صبري صالح إبراهيم'],['برج البرلس','مصطفى صابر','باسم محمد حجازي دردره'],['بلطيم','المستشار عيد الخطيب','محمد صلاح الدويك'],['سيدي غازي','عصام السيد علي محمد العبد','عصام عبدربه محمد القبلاوي'],['سيدي سالم','محمد زكريا محمد شتا','ياسر إبراهيم إبراهيم عبدالحافظ'],['مركز الرياض','السيد مصطفى السيد بلتاجي','د. إيهاب السيد عبدربه نعمان']], cnote:'تشكيل المراكز وفق إعلان يونيو 2025. ملحوظات: في بلطيم كان الدويك أمينًا والخطيب أمينَ تنظيم في التشكيل الأول، ثم وصفت تغطيات نوفمبر 2025 الخطيب بأنه أمين المركز. وأمين سيدي سالم محمد زكريا شتا تقدّم باعتذار لاحق ولم يُعلن بديل رسمي.', note:'الأمين مؤكد في أحدث تغطيات 2025، وأمين الشباب شاغر منذ أغسطس 2025 ولم يُعلن خليفة له.'},
-    {g:'الدقهلية', sec:'النائب وليد فرعون', org:'د. راضي عبد المعطي', note:'تشكيل مارس 2025.'},
+    {g:'القاهرة', fb:'https://facebook.com/aljbhatcairo.eg', hq:'مقر أمانة المحافظة بالتجمع الخامس (افتُتح في أغسطس 2025 بحضور قيادات الحزب)، وافتُتح أيضًا مقر لقسم عين شمس.', youth:'الفنان عماد زيادة', centers:[['قسم الزيتون','هاني محمد طه','عاصم أحمد محمد']], cnote:'تشكيلات الأقسام تُستكمل تباعًا؛ المنشور منها حتى الآن تشكيل قسم الزيتون، ويعاون أمين الشباب: أحمد أسامة عبد البصير وهبة.', sec:'جمال موسى السيد عبد الباري', org:'محمد عبد الرحيم محمد الألفي', asst:'علي الدمرداش', note:'وفقًا لقرار الحزب رقم (2) لسنة 2026.'},
+    {g:'الجيزة', fb:'https://facebook.com/algabha.giza', hq:'افتُتحت مقرات أقسام بالمحافظة منها مقر قسم العجوزة ومقر قسم ثانٍ أكتوبر؛ عنوان مقر المحافظة الرئيسي لم يُنشر.', centers:[['قسم العجوزة','الكابتن عمرو دعبس',null],['قسم ثانٍ أكتوبر','المستشار منتصر هريدي',null]], sec:'المهندس محمد عبد الظاهر', org:'شريف عناني', asst:'وحيد القماح', note:'أول أمين معلن للمحافظة كان اللواء كمال الدالي (مارس 2025)، وآخر تشكيل معلن يرأسه م. محمد عبد الظاهر.'},
+    {g:'الإسكندرية', fb:'https://facebook.com/people/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A3%D9%85%D8%A7%D9%86%D8%A9-%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9/61576943131462/', hq:'مقران رئيسيان: الأول افتُتح في أغسطس 2025، والثاني بمنطقة كليوباترا (أكتوبر 2025)، إضافة إلى مقر أمانة العامرية ثانٍ بشارع السفن قرب عمارات فاركو.', sec:'النائب فرج عامر', org:'النائب مصطفى الطلخاوي', note:'تشكيل مارس 2025. تقارير لاحقة (نوفمبر 2025) وصفت د. السيد سليمان باشا بأنه أمين التنظيم بالمحافظة — بانتظار تأكيد رسمي.'},
+    {g:'البحيرة', hq:'المقر الرئيسي: مدينة دمنهور — شارع الراهبات، أمام استراحة محافظة البحيرة.', centers:[['بندر دمنهور',null,'د. تامر الحدينى']], cnote:'أمين تنظيم بندر دمنهور منشور؛ باقي تشكيلات المراكز تُستكمل.', note:'تقارير نوفمبر 2025 تسمي النائب محمود يوسف لطيف أمينَ تنظيم للمحافظة، خلافًا لتشكيل مارس 2025.', sec:'اللواء أشرف المقرحي', org:'د. السيد سليمان باشا', asst:'د. محمد نبيه مكرم', note:'تشكيل مارس 2025.'},
+    {g:'كفر الشيخ', fb:'https://facebook.com/people/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D9%83%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/61576941121037/', sec:'اللواء مسعد أبو سكين', org:'المهندس علاء البسيقي', asst:'أحمد عبد المعبود، العميد همام جودة', media:'الإعلامي زايد الزاهد', agri:'المهندس عبد الرافع جاد', extra:[['الأمين العام المساعد','كمال سنار'],['مساعد أمين التنظيم','د. حسن زينة'],['أمين التنظيم عند التأسيس','اللواء أسعد الذكير']], hq:'لم يعلن الحزب عناوين مقرات رسمية بمحافظة كفر الشيخ حتى الآن، وأعلنت الأمانة الاستعداد لافتتاح مقرات متميزة بعدد من المراكز والقرى.', centers:[['بندر بيلا','اللواء أحمد محمد السيد عبدالواحد','المتولي محمد المتولي غالي'],['مركز بيلا','محمد فاروق محمد المغازي','محمود رمضان السيد غازي'],['بندر كفر الشيخ','محمد يوسف الشوادفي اللقاني','مجدي كمال إبراهيم الزواوي'],['مركز كفر الشيخ','د. علاء إبراهيم حسن ريحان','محمد عبدالفتاح سليم عطا'],['بندر دسوق','العميد عمرو محمد شوقي الخولي','إيهاب محمد أحمد ودن'],['مركز دسوق','م. ماجد محمد إبراهيم أبوكيلة','محمد وحيد يسري محمد الفار'],['مركز قلين','أشرف أحمد فتح الله عيسى','محمد إبراهيم سلامة قنديل'],['مركز فوه','د. محمد إبراهيم أحمد يحي','جابر عرجاوي علي السرو'],['مركز مطوبس','د. يوسف عبدالعزيز علي النجار','محمد صبحي محمد عثمان'],['مركز الحامول','د. أبوبكر السيد محمد سرور','د. حمادة صبري صالح إبراهيم'],['برج البرلس','مصطفى صابر','باسم محمد حجازي دردره'],['بلطيم','المستشار عيد الخطيب','محمد صلاح الدويك'],['سيدي غازي','عصام السيد علي محمد العبد','عصام عبدربه محمد القبلاوي'],['سيدي سالم','محمد زكريا محمد شتا','ياسر إبراهيم إبراهيم عبدالحافظ'],['مركز الرياض','السيد مصطفى السيد بلتاجي','د. إيهاب السيد عبدربه نعمان']], cnote:'تشكيل المراكز وفق إعلان يونيو 2025. ملحوظات: في بلطيم كان الدويك أمينًا والخطيب أمينَ تنظيم في التشكيل الأول، ثم وصفت تغطيات نوفمبر 2025 الخطيب بأنه أمين المركز. وأمين سيدي سالم محمد زكريا شتا تقدّم باعتذار لاحق ولم يُعلن بديل رسمي.', note:'الأمين مؤكد في أحدث تغطيات 2025، وأمين الشباب شاغر منذ أغسطس 2025 ولم يُعلن خليفة له.'},
+    {g:'الدقهلية', sec:'النائب وليد فرعون', org:'د. راضي عبد المعطي', centers:[['مركز المنصورة','محمد رشدي العيسوي',null],['قسم أول المنصورة','محمود حسن مرسي',null],['قسم ثان المنصورة','ممدوح مصطفى أبو المجد',null],['محلة الدمنة','محمد عبدالسلام الديب',null],['دكرنس','وليد محمود الصياد',null],['بني عبيد','عاطف فؤاد السعيد',null],['ميت سلسيل','أسامة ذكي حامد',null],['الجمالية','عصام غيث الشبلي',null],['المنزلة','أحمد محمد شطا',null],['المطرية','محمد صابر خليل',null],['شربين','كريم إسماعيل توفيق',null],['بلقاس','أحمد أشرف علام',null],['الستاموني – جمصة','برهام حسن إبراهيم',null],['طلخا','أسامة محمود شبانة',null],['نبروه','محمد السيد عبدالقادر',null],['السنبلاوين','محمد السقا',null],['تمي الأمديد','ممدوح عرفة عبده',null],['أجا','محمد عبدالفتاح ياسين',null],['ميت غمر','محمود السيد سليمان',null],['بندر ميت غمر','مصطفى ناجى مصطفى',null]], cnote:'قائمة أمناء المراكز وفق إعلان يوليو 2025؛ أمناء تنظيم المراكز لم يُنشروا.', note:'تشكيل مارس 2025 للمحافظة. في أحدث بيانات الأمانة (نوفمبر 2026) يظهر اسم الأمين: المهندس وليد فتحي فرعون.'},
     {g:'دمياط', sec:'محمد علي عبده أبو حجازي', note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا للدكتور محمود العوضي.'},
     {g:'بورسعيد', sec:'النائب الحسيني أبو قمر', note:'تشكيل مارس 2025.'},
-    {g:'الإسماعيلية', sec:'النائب محمد السيد طلبة', asst:'اللواء علي القرقاري', note:'أمين المحافظة مؤكد في تغطيات 2025.'},
-    {g:'السويس', sec:'أحمد غريب حسين حامد', note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا لأحمد أمين حسين.'},
-    {g:'الشرقية', sec:'طارق عبد الرحمن عبد الله مشهور', org:'وائل حافظ محمد بدوي', note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا للدكتور عثمان شعلان.'},
-    {g:'القليوبية', sec:'المهندس مصطفى مجاهد', org:'المهندس فتحي دسوقي', asst:'د. محمد إمام', note:'تشكيل مارس 2025.'},
-    {g:'الغربية', sec:'د. طارق محمدي عبد الحليم خليفة', note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا لأحمد الشرقاوي.'},
+    {g:'الإسماعيلية', sec:'النائب محمد السيد طلبة', asst:'اللواء علي القرقاري، د. كمال شاروبيم', hq:'أُعلن في يوليو 2025 عن قرب افتتاح مقر الأمانة؛ العنوان لم يُنشر بعد.', centers:[['مركز الإسماعيلية','رفعت عايش',null]], extra:[['أمين التجارة والصناعة','إبراهيم بشاري']], note:'أمين المحافظة مؤكد في تغطيات 2025.'},
+    {g:'السويس', hq:'المقر المؤقت أثناء التأسيس كان بمضيفة الغريب بمنطقة الألبان (يناير 2025)؛ المقر الدائم لم يُعلن عنوانه بعد.', sec:'أحمد غريب حسين حامد', note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا لأحمد أمين حسين.'},
+    {g:'الشرقية', hq:'افتُتحت مقرات مراكز منها مقر أمانة بلبيس ومقر مدينة العاشر من رمضان؛ عنوان مقر المحافظة بالزقازيق لم يُنشر.', centers:[['مركز بلبيس','د. محمد علوان البطريق',null],['مدينة العاشر من رمضان','م. أسامة سكينة',null]], sec:'طارق عبد الرحمن عبد الله مشهور', org:'وائل حافظ محمد بدوي', note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا للدكتور عثمان شعلان.'},
+    {g:'القليوبية', hq:'مقر شرق شبرا الخيمة: شارع 15 مايو، منشية الحرية، خلف المجمع الإسلامي. وافتُتحت مقرات بمدينة طوخ (سبتمبر 2026) ومدينة الخصوص (يوليو 2026) ومركز كفر شكر.', centers:[['مدينة الخصوص','حسين بدوي',null]], sec:'المهندس مصطفى مجاهد', org:'المهندس فتحي دسوقي', asst:'د. محمد إمام', note:'تشكيل مارس 2025.'},
+    {g:'الغربية', sec:'د. طارق محمدي عبد الحليم خليفة', media:'أحمد عبد الوهاب محمد قنديل', youth:'عمر يوسف محمد يوسف', agri:'د. خالد علي أبوشادى', roles:{'المرأة':'د. أمل صلاح عبد ربه سافوح','الصحة والسكان':'د. محمد فهيم عبد الحميد الألفى','التعليم والبحث العلمي':'هاجر علم الدين محمد بسطويسي','الشؤون الدستورية والتشريعية':'د. محمود عزب محمود عيسى','الرياضة':'د. ندى حمدى متولى عاشور','الثقافة والفنون والآثار':'مصطفى إسماعيل سيد أحمد','الأسرة والطفل':'كاريمان فتحى سعد طه','المجالس المحلية':'محمود سامى محمد كمال هجرس','ريادة الأعمال والعلاقات الحكومية':'أحمد عبد اللطيف محمد خليفة (ريادة الأعمال)، سعيد عطا إبراهيم صالح (العلاقات الحكومية)','العمل الجماهيري والمواطنة':'هيثم عبد الغنى محمد شحاتة (التواصل الجماهيري)، د. دينا سمير توفيق جرجس (المواطنة)','الشؤون الدينية والحماية الاجتماعية':'د. حسن محمد أحمد حسن (الشؤون الدينية)، مصطفى محمد إبراهيم نور الدين (الحماية الاجتماعية)','العمال والفلاحين':'محمود أحمد عادل عبد الرازق (العمال)، زكى محمود إبراهيم البسيونى (الفلاحين)','الشؤون الاقتصادية والاستثمار':'فياض السعيد توفيق فياض'}, centers:[['مركز ومدينة زفتى','هيثم كمال السباعي خفاجة',null],['مركز ومدينة السنطة','السيد عبدالنبي أحمد موج',null],['مدينة طنطا','أحمد عيد طه محمد قنومه',null],['مركز طنطا','محمد زين العابدين طه العجواني',null],['مدينة المحلة الكبرى','تامر رفعت عبدالغني أبوسليمان',null],['مركز المحلة الكبرى','سمير عبدالرؤوف أحمد إسماعيل',null],['مركز ومدينة بسيون','أحمد عبدالشافي عبدالمقصود إسماعيل',null],['مركز ومدينة قطور','محمد يوسف عبدالحميد العياري',null],['مركز ومدينة سمنود','رضوان برهان الدين رضوان نعيم','فراج السيد سيدأحمد النجار'],['كفر الزيات','مصطفى عبدالغني علي رحاب','حمدي محمد توفيق محمد القيعي']], note:'أمين المحافظة وفق قرار رقم (2) لسنة 2026 خلفًا لأحمد الشرقاوي. الأمانات النوعية ومراكز المحافظة وفق تشكيل مارس 2025 المنشور، وتقارير لاحقة نشرت تعيين عمر وهبة أمينًا للشباب.'},
     {g:'المنوفية', sec:'د. محمد فايز إبراهيم بركات', org:'النائب محمد صبحي عبد القوي الخولي', note:'وفقًا لقرار رقم (2) لسنة 2026.'},
-    {g:'الفيوم', sec:'اللواء عصام عبد الغني الرتمي', org:'النائب أحمد الفرجاني', note:'تشكيل مارس 2025.'},
-    {g:'بني سويف', sec:'د. هشام محمد مجدي', org:'اللواء عصام خلاف', asst:'العمدة طه علي', note:'تشكيل 2025.'},
-    {g:'المنيا', sec:'د. محمد صلاح البدري', org:'عمرو عبد الغني الحصري', asst:'عمرو غلاب، صموئيل ثابت، عماد عبد المجيد، اللواء أشرف جمال', note:'الأمين عضو مجلس الشيوخ، وتأسست الأمانة في مايو 2025.'},
-    {g:'أسيوط', fb:'https://facebook.com/people/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A3%D8%B3%D9%8A%D9%88%D8%B7/61575392566550/', sec:'العمدة عادل البارودي', org:'محمد الغطريفي', asst:'أشرف عبد المعطي، العميد محمد عبد السلام', note:'جُددت الثقة في أمين المحافظة في سبتمبر 2026.'},
-    {g:'سوهاج', fb:'https://facebook.com/ElgabhaElwatanyaSohag', sec:'النائب جابر أحمد الطويقي', note:'وفقًا لقرار رقم (2) لسنة 2026، بعد أن كان أمينًا للتنظيم في تشكيل مارس 2025 خلفًا للواء صلاح عقيل.'},
+    {g:'الفيوم', sec:'اللواء عصام عبد الغني الرتمي', org:'النائب أحمد الفرجاني', asst:'النائب علاء العمدة', hq:'المقر الرئيسي: ميدان عبد المنعم رياض، بجوار معرض أبو حتة للسيارات، سنية مصر — مدينة الفيوم. لقاءات خدمة المواطنين كل ثلاثاء وسبت من 3 إلى 7 مساءً.', centers:[['مركز أبشواي','د. عماد راشد',null],['مركز إطسا','المستشار أحمد نايف',null]], note:'تشكيل مارس 2025. تقارير لاحقة تسمي أحمد عبد الواحد أمينَ تنظيم للمحافظة — بانتظار تأكيد رسمي.'},
+    {g:'بني سويف', sec:'د. هشام محمد مجدي', org:'اللواء عصام خلاف', asst:'العمدة طه علي', centers:[['مركز الواسطى','ممدوح عبد العزيز','العميد محمود سنجر'],['مركز إهناسيا المدينة','د. أحمد محمد علي خليفة',null]], note:'تشكيل 2025. تقارير لاحقة تسمي النائب محمود أبو عزوز أمينَ تنظيم واللواء عصام خلاف أمينًا مساعدًا — تغيير محتمل بانتظار التأكيد.'},
+    {g:'المنيا', hq:'افتُتح مقر أمانة مركز سمالوط في سبتمبر 2025؛ عنوان مقر المحافظة الرئيسي لم يُنشر.', centers:[['مركز سمالوط','هيثم رضوان',null],['مركز بني مزار','م. هشام ربيع','محمد جمال حسن'],['مركز مطاي','م. محمد عمر حلبي','د. أحمد عرفات شحاتة']], extra:[['أمين التواصل السياسي بالمحافظة','اللواء أحمد عارف مهني']], sec:'د. محمد صلاح البدري', org:'عمرو عبد الغني الحصري', asst:'عمرو غلاب، صموئيل ثابت، عماد عبد المجيد، اللواء أشرف جمال', note:'الأمين عضو مجلس الشيوخ، وتأسست الأمانة في مايو 2025.'},
+    {g:'أسيوط', fb:'https://facebook.com/people/%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A3%D8%B3%D9%8A%D9%88%D8%B7/61575392566550/', hq:'افتُتح مقر أمانة مركز الفتح رسميًا؛ عنوان مقر المحافظة الرئيسي لم يُنشر.', centers:[['مركز أسيوط','همام أمين شافع',null],['قسم أول أسيوط','أسامة ضاحي',null],['قسم ثان أسيوط','هاشم محمود هاشم',null],['مركز البداري','عباس فرغلي',null],['مركز الفتح','حسن سلامة',null],['مركز أبوتيج','عماد عنتر الريفي',null],['مركز أبنوب','نبيل عبد الحليم',null],['مركز ساحل سليم','أسامة عبد العال',null],['مدينة أبوتيج','عمران أبو عقرب',null],['مركز الغنايم','هشام أحمد',null],['مركز صدفا','أحمد حسن عبد الباري',null]], cnote:'أمناء المراكز وفق التشكيلات المنشورة مع تحديثات 2026 لمركزي الفتح وأبوتيج.', sec:'العمدة عادل البارودي', org:'محمد الغطريفي', asst:'أشرف عبد المعطي، العميد محمد عبد السلام', note:'جُددت الثقة في أمين المحافظة في سبتمبر 2026.'},
+    {g:'سوهاج', fb:'https://facebook.com/ElgabhaElwatanyaSohag', centers:[['مركز جهينة','أ.د محمد حمام زين العابدين (حمام عابدين)','محمد علي محمد علي حسن (محمد أبو عقيل)']], cnote:'لمركز جهينة هيئة مكتب شبه كاملة منشورة: أمين مساعد أول خالد حمام أبو عقيل، و44 أمينًا للأمانات النوعية بالمركز.', sec:'النائب جابر أحمد الطويقي', note:'وفقًا لقرار رقم (2) لسنة 2026، بعد أن كان أمينًا للتنظيم في تشكيل مارس 2025 خلفًا للواء صلاح عقيل.'},
     {g:'قنا', sec:'النائب هشام الشعيني', note:'تشكيل مارس 2025.'},
-    {g:'الأقصر', sec:'النائب وائل الأمير', org:'النائب بهاء أبو الحمد', note:'تشكيل مارس 2025.'},
+    {g:'الأقصر', sec:'النائب وائل الأمير', asst:'النائب محمد عطالله', org:'النائب بهاء أبو الحمد', note:'تشكيل مارس 2025.'},
     {g:'أسوان', sec:'د. منصور كباش', note:'وفقًا لإعلانات تشكيل الأمانة المنشورة.'},
-    {g:'البحر الأحمر', sec:'الشاذلي علي حسن القرباوي', extra:[['الصفة','قائم بأعمال أمين المحافظة']], note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا لمحمد عبد المقصود.'},
-    {g:'مطروح', sec:'د. أحمد عبد الله عيسى', org:'النائب سليمان عبد الرحيم', asst:'النائب فوزي مصيبع، د. سامح رجب عوض، عبد الله إدريس هيبة، أحمد حبون، عوض العجني', note:'تشكيل مارس 2025.'},
-    {g:'الوادي الجديد', sec:'داوود سليمان', note:'تشكيل 2025.'},
-    {g:'شمال سيناء', sec:'المهندس محمد الحبيب سلامة', org:'موسى عكيرش', asst:'حسام شاهين، سليمان الزمالوط', note:'تشكيل مارس 2025.'},
-    {g:'جنوب سيناء', sec:'غريب جميح', org:'محمد عبد العزيز سرور', asst:'سالم زيدان', note:'تشكيل مارس 2025.'}
+    {g:'البحر الأحمر', hq:'يجري تجهيز مقر جديد لأمانة المحافظة (أُعلن في أكتوبر 2026)؛ المدينة والعنوان لم يُنشرا بعد.', sec:'الشاذلي علي حسن القرباوي', extra:[['الصفة','قائم بأعمال أمين المحافظة']], note:'وفقًا لقرار رقم (2) لسنة 2026، خلفًا لمحمد عبد المقصود.'},
+    {g:'مطروح', sec:'د. أحمد عبد الله عيسى', youth:'فتحي رحومة', org:'النائب سليمان عبد الرحيم', asst:'النائب فوزي مصيبع، د. سامح رجب عوض، عبد الله إدريس هيبة، أحمد حبون، عوض العجني', note:'تشكيل مارس 2025.'},
+    {g:'الوادي الجديد', sec:'داوود سليمان', org:'المستشار أسامة بكير', hq:'أُعلن في أكتوبر 2025 الانتهاء من تجهيز مقر الحزب بالمحافظة؛ العنوان لم يُنشر.', centers:[['مركز الخارجة','أحمد مجدي منصور',null]], extra:[['أمين الدفاع والأمن القومي','العميد مصطفى يسري معاذ'],['أمين إدارة الأزمات','أحمد جمال جاد الكريم']], note:'أمين التنظيم وفق إعلانات أكتوبر 2025.'},
+    {g:'شمال سيناء', sec:'المهندس محمد الحبيب سلامة', org:'موسى عكيرش', asst:'حسام شاهين، سليمان الزمالوط، محمد حسن درغام', hq:'للحزب مقر رئيسي بمدينة العريش تُعقد فيه اللقاءات الجماهيرية؛ عنوان الشارع لم يُنشر.', note:'تشكيل مارس 2025. مصادر نوفمبر 2026 تسمي الأمين «المهندس محمد الحبيب الديب».'},
+    {g:'جنوب سيناء', sec:'غريب جميح', org:'محمد عبد العزيز سرور', asst:'سالم زيدان', hq:'المقر الرئيسي بمدينة طور سيناء، ومقر بمدينة شرم الشيخ — حي النور، إضافة إلى أول مقر رقمي للحزب بشرم الشيخ.', note:'تشكيل مارس 2025. مصادر الافتتاح تسمي الأمين «النائب غريب حسان» والتنظيم «المستشار محمود سرور» — يُرجح أنها صيغ مختصرة للأسماء نفسها.'}
   ];
   var govsGrid = document.getElementById('govsGrid');
   function renderGovs(f){
@@ -439,18 +455,30 @@
     if (!x) return;
     document.getElementById('mTitle').textContent = 'أمانة محافظة ' + x.g;
     var TBD = '<span class="tbd">لم يحدد بعد</span>';
-    var soc = '<a class="fb" href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener" title="الصفحة الرسمية للحزب">📘</a>';
-    if (x.fb) soc += '<a class="fb" href="' + x.fb + '" target="_blank" rel="noopener" title="صفحة أمانة المحافظة على فيسبوك">📘</a>';
+    var FBIC = '<svg viewBox="0 0 24 24" width="17" height="17" fill="#fff" style="vertical-align:-3px"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.5-1.4h1.4V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.1v2.8h2.4V21h3z"/></svg>';
+    var soc = '<a class="fb" href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener">' + FBIC + ' صفحة الحزب الرسمية</a>';
+    if (x.fb) soc += '<a class="fb" href="' + x.fb + '" target="_blank" rel="noopener">' + FBIC + ' صفحة الأمانة</a>';
+    if (x.phone) soc += '<a class="wa" href="tel:' + x.phone.replace(/\s/g, '') + '">📞 ' + x.phone + '</a>';
     document.getElementById('mSocials').innerHTML = soc;
     function row(k, v){ return '<tr><td class="k">' + k + '</td><td' + (v ? '' : ' class="tbd"') + '>' + (v || 'لم يحدد بعد') + '</td></tr>'; }
-    var rows = '<table class="roles">' + row('الأمين العام', x.sec) + row('أمين التنظيم', x.org) + row('الأمناء المساعدون', x.asst) + row('أمين الإعلام', x.media) + row('أمين الشباب', x.youth);
+    var ROLES18 = ['الشؤون المالية والإدارية','الشؤون الدستورية والتشريعية','الإعلام والتواصل الاجتماعي','العمل الجماهيري والمواطنة','الشباب','المرأة','الأسرة والطفل','الشؤون الاقتصادية والاستثمار','الزراعة والري','الصحة والسكان','التعليم والبحث العلمي','الثقافة والفنون والآثار','الرياضة','العمال والفلاحين','الشؤون الدينية والحماية الاجتماعية','المجالس المحلية','المتابعة وتقييم الأداء','ريادة الأعمال والعلاقات الحكومية'];
+    function roleVal(n){
+      if (n === 'الإعلام والتواصل الاجتماعي') return x.media;
+      if (n === 'الشباب') return x.youth;
+      if (n === 'الزراعة والري') return x.agri;
+      if (x.roles && x.roles[n]) return x.roles[n];
+      return null;
+    }
+    var rows = '<div class="mh" style="margin-top:4px">أولًا: هيئة مكتب المحافظة (القيادة العليا)</div><table class="roles">' + row('أمين المحافظة', x.sec) + row('أمين التنظيم بالمحافظة', x.org) + row('الأمناء المساعدون للمحافظة', x.asst);
     if (x.extra) x.extra.forEach(function(r){ rows += row(r[0], r[1]); });
-    rows += '</table>';
-    var extra = '<div class="hqbox">🏢 <b>مقرات الحزب بالمحافظة:</b> ' + (x.hq || 'لم تُعلن بيانات المقرات رسميًا بعد.') + '</div>';
+    rows += '</table><div class="mh">ثانيًا: الأمانات النوعية بالمحافظة</div><table class="roles">' + ROLES18.map(function(n){ return row('أمانة ' + n, roleVal(n)); }).join('') + '</table>';
+    var extra = '<div class="hqbox">🏢 <b>مقرات الحزب بالمحافظة والتواصل:</b> ' + (x.hq || 'لم تُعلن بيانات المقرات رسميًا بعد.') + '</div>';
+    if (!x.centers) extra += '<div class="mh">ثالثًا: هياكل المراكز والمدن</div><div class="hqbox">تُكرَّر نفس الهياكل مصغرة بكل مركز ومدينة (أمين المركز — أمين تنظيم المركز — الأمناء المساعدون — رؤساء الأمانات النوعية)، وتشكيلات هذه المحافظة لم تُنشر رسميًا بعد.</div>';
     if (x.centers) {
-      extra += '<div class="mh">أمناء المراكز والمدن (' + x.centers.length + ' وحدة)</div><table class="centers"><tr><th>الوحدة</th><th>أمين الوحدة</th><th>أمين التنظيم</th></tr>' + x.centers.map(function(c){ return '<tr><td><b>' + c[0] + '</b></td><td>' + c[1] + '</td><td>' + c[2] + '</td></tr>'; }).join('') + '</table>';
+      extra += '<div class="mh">ثالثًا: هياكل المراكز والمدن — أمناء الوحدات (' + x.centers.length + ' وحدة)</div><table class="centers"><tr><th>الوحدة</th><th>أمين الوحدة</th><th>أمين التنظيم</th></tr>' + x.centers.map(function(c){ return '<tr><td><b>' + c[0] + '</b></td><td>' + (c[1] || 'لم يحدد بعد') + '</td><td>' + (c[2] || 'لم يحدد بعد') + '</td></tr>'; }).join('') + '</table>';
       if (x.cnote) extra += '<p style="font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:9px">' + x.cnote + '</p>';
     }
+    extra += '<div class="mh">رابعًا: الهياكل القاعدية (الوحدات الحزبية)</div><div class="hqbox">بكل قرية وحي وحدة حزبية بهيكل مصغر: <b>أمين الوحدة الحزبية</b> — <b>أمين تنظيم الوحدة</b> — <b>أعضاء مكتب الوحدة</b>، وتُستكمل تشكيلاتها وتُعلن تباعًا عبر صفحة الأمانة.</div>';
     document.getElementById('mRows').innerHTML = rows;
     document.getElementById('mExtra').innerHTML = extra;
     var note = document.getElementById('mNote');
@@ -468,6 +496,10 @@
 
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); }); }, {threshold: .1});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var navPanel = document.getElementById('navPanel');
+  document.getElementById('burger').addEventListener('click', function(){ navPanel.classList.toggle('open'); });
+  navPanel.addEventListener('click', function(e){ if (e.target.tagName === 'A') navPanel.classList.remove('open'); });
 
   document.getElementById('joinForm').addEventListener('submit', function(e){
     e.preventDefault();
