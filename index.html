@@ -11,12 +11,12 @@
 <meta property="og:image" content="logo-full.jpg" />
 <link rel="icon" href="logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root{--navy:#0C2340;--navy2:#14365E;--navy3:#071A30;--red:#C8102E;--red2:#9E0B24;--gold:#C9A227;--gold2:#E7CE7A;--ink:#1C2A3A;--muted:#5E6E82;--line:#E3E9F0;--bg:#F5F6F8}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  body{font-family:'Cairo','Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
   a{text-decoration:none;color:inherit}
   img{display:block;max-width:100%}
   .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
@@ -79,8 +79,9 @@
   .side-item .date{color:var(--red)}
   /* sections */
   section{padding:56px 0}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px;border-bottom:3px solid var(--navy);padding-bottom:12px}
-  .sec-head h3{font-family:'Aref Ruqaa',serif;font-size:clamp(24px,5.4vw,32px);color:var(--navy)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px;border-bottom:3px solid var(--navy);padding-bottom:12px;flex-wrap:wrap}
+  @media(max-width:640px){.sec-head{flex-direction:column;align-items:flex-start;gap:4px}}
+  .sec-head h3{font-family:'Cairo',sans-serif;font-weight:900;font-size:clamp(23px,5.2vw,31px);color:var(--navy);white-space:nowrap}
   .sec-head h3::before{content:"";display:inline-block;width:9px;height:26px;background:var(--red);border-radius:3px;margin-inline-end:10px;vertical-align:-4px}
   .sec-head p{color:var(--muted);font-size:14px;font-weight:700}
   .grid{display:grid;gap:16px}
@@ -163,7 +164,7 @@
   table.centers td{padding:8px;border-top:1px solid var(--line);line-height:1.7}
   .mh{font-weight:900;color:var(--navy);font-size:16.5px;margin-top:20px;border-inline-start:4px solid var(--gold);padding-inline-start:9px}
   .mbox .x{position:absolute;top:12px;inset-inline-end:14px;background:var(--bg);border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
-  .mbox h4{font-family:'Aref Ruqaa',serif;color:var(--navy);font-size:24px;margin-bottom:4px}
+  .mbox h4{font-family:'Cairo',sans-serif;font-weight:900;color:var(--navy);font-size:23px;margin-bottom:4px}
   .mbox .sub{color:var(--muted);font-weight:700;font-size:13px;margin-bottom:16px}
   .mrow{display:flex;gap:10px;padding:11px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.8}
   .mrow .k{flex:none;width:118px;font-weight:900;color:var(--red)}
@@ -183,6 +184,21 @@
   footer a:hover{color:var(--gold2)}
   .f-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:16px;text-align:center;font-size:13px}
   .f-bottom b{color:var(--gold2)}
+  html[data-theme="dark"] body{background:#0A1424;color:#E6EDF7}
+  html[data-theme="dark"] .news-hero{background:#0D1B31;border-color:#1E3355}
+  html[data-theme="dark"] section#program,html[data-theme="dark"] section#join{background:#0A1424 !important}
+  html[data-theme="dark"] .sec-head{border-color:#E6EDF7}
+  html[data-theme="dark"] .sec-head h3{color:#fff}
+  html[data-theme="dark"] .sec-head p{color:#93A7C4}
+  html[data-theme="dark"] .lcard,html[data-theme="dark"] .ax,html[data-theme="dark"] .gov,html[data-theme="dark"] .form-card,html[data-theme="dark"] .mbox{background:#12233F;border-color:#22385C;color:#E6EDF7}
+  html[data-theme="dark"] .lcard h4,html[data-theme="dark"] .ax h4,html[data-theme="dark"] .gov .gname,html[data-theme="dark"] .form-card label,html[data-theme="dark"] .mbox h4{color:#fff}
+  html[data-theme="dark"] .lcard p,html[data-theme="dark"] .ax p,html[data-theme="dark"] .gov .sec,html[data-theme="dark"] .gov .more,html[data-theme="dark"] .mbox .sub{color:#A9BEDD}
+  html[data-theme="dark"] .search,html[data-theme="dark"] .form-card input,html[data-theme="dark"] .form-card select,html[data-theme="dark"] .form-card textarea{background:#0D1B31;border-color:#2A4470;color:#fff}
+  html[data-theme="dark"] .hqbox{background:#0D1B31;border-color:#22385C;color:#D5E1F0}
+  html[data-theme="dark"] .hqbox b,html[data-theme="dark"] .mh{color:#fff}
+  html[data-theme="dark"] table.roles td,html[data-theme="dark"] table.centers td{border-color:#22385C}
+  html[data-theme="dark"] .mbox .note{background:#2A2110;border-color:#6B5510;color:#EBD9A0}
+  html[data-theme="dark"] .mbox .x{background:#0D1B31;color:#fff;border-color:#2A4470}
   .reveal{opacity:0;transform:translateY(18px);transition:.65s ease}
   .reveal.in{opacity:1;transform:none}
 </style>
@@ -201,6 +217,7 @@
       <h1>حزب الجبهة الوطنية<small>«مصر للجميع» — المشاركة لا المغالبة</small></h1>
       <div class="acts">
         <a class="icobtn fbico" href="https://www.facebook.com/ElgabhaElwatanya" target="_blank" rel="noopener" title="الصفحة الرسمية على فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.5-1.4h1.4V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.1v2.8h2.4V21h3z"/></svg></a>
+        <button class="icobtn" id="themeBtn" aria-label="الوضع الليلي">🌙</button>
         <button class="icobtn" id="burger" aria-label="القائمة">☰</button>
       </div>
     </div>
@@ -220,7 +237,7 @@
 <!-- ===== News-first hero ===== -->
 <div class="news-hero" id="top">
   <div class="wrap">
-    <div class="nh-grid">
+    <div class="nh-grid" style="grid-template-columns:1fr">
       <a class="feat reveal" id="featPost" href="#" target="_blank" rel="noopener">
         <div class="body">
           <span class="badge">📘 من الصفحة الرسمية</span>
@@ -229,7 +246,6 @@
           <p>اضغط على الخبر لفتح المنشور كاملًا على صفحة الحزب الرسمية في فيسبوك ←</p>
         </div>
       </a>
-      <div class="side" id="sidePosts"></div>
     </div>
     </div>
   </div>
@@ -364,10 +380,7 @@
   featEl.href = fp.link; featEl.style.backgroundImage = 'url(' + fp.img + ')';
   document.getElementById('featTitle').textContent = fp.title;
   document.getElementById('featDate').textContent = fp.date;
-  document.getElementById('sidePosts').innerHTML = FBPOSTS.slice(1, 4).map(function(p){
-    return '<a class="side-item reveal" href="' + p.link + '" target="_blank" rel="noopener"><img src="' + p.img + '" alt="" loading="lazy" /><div class="tx"><h4>' + p.title + '</h4><div class="date">📘 ' + p.date + ' — فيسبوك</div></div></a>';
-  }).join('');
-  document.getElementById('newsGrid').innerHTML = FBPOSTS.map(function(p){
+  document.getElementById('newsGrid').innerHTML = FBPOSTS.slice(1).map(function(p){
     return '<a class="fcard reveal" href="' + p.link + '" target="_blank" rel="noopener" style="background-image:url(' + p.img + ')"><div class="in"><span class="dt">' + p.date + '</span><h4>' + p.title + '</h4><div class="fbtag">📘 افتح المنشور على فيسبوك ←</div></div></a>';
   }).join('');
 
@@ -496,6 +509,11 @@
 
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); }); }, {threshold: .1});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀️' : '🌙'; try { localStorage.setItem('gw-theme', t); } catch(e){} }
+  try { if (localStorage.getItem('gw-theme') === 'dark') applyTheme('dark'); } catch(e){}
+  themeBtn.addEventListener('click', function(){ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
 
   var navPanel = document.getElementById('navPanel');
   document.getElementById('burger').addEventListener('click', function(){ navPanel.classList.toggle('open'); });
